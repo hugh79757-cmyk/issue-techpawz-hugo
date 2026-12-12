@@ -1,0 +1,88 @@
+{{- $ogImage := site.Params.opengraph.image | default (printf "%s%s" site.BaseURL "og-default.jpg") -}}
+{{- $siteName := site.Title -}}
+
+{{- /* Title */ -}}
+<title>{{ if eq .IsHome true }}{{ site.Title }}{{ else }}{{ .Title | plainify }} | {{ site.Title }}{{ end }}</title>
+
+{{- /* Canonical */ -}}
+<link rel="canonical" href="{{ if .Params.canonicalURL }}{{ .Params.canonicalURL }}{{ else }}{{ .Permalink }}{{ end }}">
+
+{{- /* Description */ -}}
+<meta name="description" content="{{ if eq .IsHome true }}{{ with site.Params.description }}{{ . }}{{ else }}{{ site.Title }}{{ end }}{{ else }}{{ .Description | default (.Summary | plainify | truncate 160) }}{{ end }}">
+
+{{- /* JSON-LD: Home */ -}}
+{{- if eq .IsHome true }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.Title }}",
+  "url": "{{ site.BaseURL }}",
+  "description": "{{ site.Params.description | default site.Title }}",
+  "inLanguage": "ko-KR",
+  "potentialAction": {"@type": "SearchAction", "target": "{{ site.BaseURL }}#search", "query": "required name=search"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{ site.Title }}",
+  "url": "{{ site.BaseURL }}",
+  "logo": {"@type": "ImageObject", "url": "{{ site.BaseURL }}favicon.ico"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "{{ site.Title }}",
+  "url": "{{ .Permalink }}",
+  "description": "{{ site.Params.description | default site.Title }}",
+  "isPartOf": {"@type": "WebSite", "name": "{{ site.Title }}", "url": "{{ site.BaseURL }}"}
+}
+</script>
+{{- end }}
+
+{{- /* JSON-LD: Article */ -}}
+{{- if .IsPage }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ .Title | jsonify }},
+  "description": {{ (.Description | default (.Summary | plainify | truncate 160)) | jsonify }},
+  "url": {{ .Permalink | jsonify }},
+  "datePublished": {{ .Date.Format "2006-01-02T15:04:05+09:00" | jsonify }},
+  "dateModified": {{ (.Lastmod | default .Date).Format "2006-01-02T15:04:05+09:00" | jsonify }},
+  "author": {"@type": "Person", "name": {{ (.Params.author | default site.Title) | jsonify }}},
+  "publisher": {"@type": "Organization", "name": {{ site.Title | jsonify }}, "url": {{ site.BaseURL | jsonify }}},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": {{ .Permalink | jsonify }}}
+  {{- with .Params.featureimage }},
+  "image": {"@type": "ImageObject", "url": {{ . | absURL | jsonify }}}
+  {{- end }}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": {{ site.BaseURL | jsonify }}},
+    {"@type": "ListItem", "position": 2, "name": {{ .Title | jsonify }}, "item": {{ .Permalink | jsonify }}}
+  ]
+}
+</script>
+{{- end }}
+
+{{- /* Open Graph */ -}}
+<meta property="og:title" content="{{ if eq .IsHome true }}{{ $siteName }}{{ else }}{{ .Title }}{{ end }}"/>
+<meta property="og:description" content="{{ if eq .IsHome true }}{{ site.Params.description | default $siteName }}{{ else }}{{ .Summary | default (printf "%s - %s" .Title site.Title) | truncate 200 }}{{ end }}"/>
+<meta property="og:type" content="{{ if eq .IsHome true }}website{{ else }}article{{ end }}"/>
+<meta property="og:url" content="{{ .Permalink }}"/>
+<meta property="og:site_name" content="{{ $siteName }}"/>
+<meta property="og:image" content="{{ $ogImage }}"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{{ if eq .IsHome true }}{{ $siteName }}{{ else }}{{ .Title }}{{ end }}"/>
+<meta name="twitter:description" content="{{ if eq .IsHome true }}{{ site.Params.description | default $siteName }}{{ else }}{{ .Summary | default (printf "%s - %s" .Title site.Title) | truncate 200 }}{{ end }}"/>
+<meta name="twitter:image" content="{{ $ogImage }}"/>

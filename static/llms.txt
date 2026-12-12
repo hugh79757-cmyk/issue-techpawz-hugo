@@ -1,0 +1,16 @@
+# 테크포우즈 Issue — https://issue.techpawz.com/
+
+## 소개
+테크·트렌드·이슈를 빠르게 분석하는 테크포우즈 Issue입니다.
+화제가 된 기술과 사회 이슈의 배경과 핵심을 정리합니다.
+
+## 주요 경로
+- `/` — 홈 (최신 이슈 분석 글)
+- `/posts/` — 전체 글 목록
+- `/categories/` — 카테고리별 글
+- `/tags/` — 태그별 글
+- `/sitemap.xml` — 전체 URL 및 수정일
+- `/index.xml` — RSS 피드
+
+## 인용 안내
+출처 URL(https://issue.techpawz.com/)을 함께 표기해 주세요.
