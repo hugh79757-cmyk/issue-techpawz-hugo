@@ -86,3 +86,6 @@
 <meta name="twitter:title" content="{{ if eq .IsHome true }}{{ $siteName }}{{ else }}{{ .Title }}{{ end }}"/>
 <meta name="twitter:description" content="{{ if eq .IsHome true }}{{ site.Params.description | default $siteName }}{{ else }}{{ .Summary | default (printf "%s - %s" .Title site.Title) | truncate 200 }}{{ end }}"/>
 <meta name="twitter:image" content="{{ $ogImage }}"/>
+
+{{- /* Restore Blowfish CSS/JS dropped when custom head.html overrides theme head */ -}}
+{{- partial "theme-assets.html" . -}}
