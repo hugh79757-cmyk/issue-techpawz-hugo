@@ -2,9 +2,11 @@ baseURL                = "https://issue.techpawz.com/"
 languageCode           = "ko-KR"
 defaultContentLanguage = "ko"
 title                  = "테크포우즈 Issue"
-theme                  = "blowfish"
-themesDir              = "/Users/twinssn/Projects/shared-themes"
 summaryLength          = 0
+
+[module]
+  [[module.imports]]
+    path = "github.com/nunocoracao/blowfish/v3"
 
 [pagination]
   pagerSize = 10
